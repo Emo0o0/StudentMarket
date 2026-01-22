@@ -1,0 +1,28 @@
+version: "3.4"
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Postgre!132
+      POSTGRES_DB: StudentMarketDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  webapp:
+    build:
+      context: .
+      dockerfile: StudentMarket/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=StudentMarketDb;Username=postgres;Password=Postgre!132"
+      ASPNETCORE_URLS: "http://+:8080"
+
+volumes:
+  postgres_data:

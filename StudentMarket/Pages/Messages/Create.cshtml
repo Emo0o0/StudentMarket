@@ -1,0 +1,26 @@
+﻿@page
+@model StudentMarket.Pages.Messages.CreateModel
+@{
+    ViewData["Title"] = "Send Message";
+}
+
+<h2>Send Message to @Model.ReceiverName</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <input type="hidden" asp-for="Message.ReceiverId" />
+
+            <input type="hidden" asp-for="ItemId" />
+
+            <div class="form-group mb-3">
+                <label class="control-label">Your Message</label>
+                <textarea asp-for="Message.Content" class="form-control" rows="5" required></textarea>
+                <span asp-validation-for="Message.Content" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send</button>
+            <a asp-page="/Items/Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

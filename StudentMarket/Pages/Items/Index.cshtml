@@ -1,0 +1,124 @@
+﻿@page
+@model StudentMarket.Pages.Items.IndexModel
+@{
+    ViewData["Title"] = "Marketplace";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="text-center p-3 mb-3 bg-light rounded">
+    <h1>Student Marketplace</h1>
+    <a asp-page="Create" class="btn btn-success">Sell an Item</a>
+</div>
+
+<div class="card p-3 mb-4 bg-light border-0">
+    <form method="get">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <input type="text" asp-for="SearchString" class="form-control" placeholder="Search items..." />
+            </div>
+
+            <div class="col-md-3">
+                <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button" id="tagDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        Tags
+                    </button>
+                    <ul class="dropdown-menu p-3" aria-labelledby="tagDropdown" style="min-width: 200px;">
+                        @foreach (var tag in Model.AllTags)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                       name="FilterTagIds"
+                                       value="@tag.Id"
+                                       id="filter_tag_@tag.Id"
+                                       @(Model.FilterTagIds.Contains(tag.Id) ? "checked" : "")>
+                                <label class="form-check-label" for="filter_tag_@tag.Id">
+                                    @tag.Name
+                                </label>
+                            </div>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <select asp-for="SortOrder" class="form-select">
+                    <option value="">Newest First</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="date_asc">Oldest First</option>
+                </select>
+            </div>
+
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">Filter</button>
+            </div>
+
+            <div class="col-12 text-end">
+                <a asp-page="./Index" class="small text-muted">Clear Filters</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="row">
+    @if (!Model.Items.Any())
+    {
+        <div class="alert alert-warning text-center">
+            No items found matching your search.
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model.Items)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h5 class="card-title text-primary">@item.Title</h5>
+                            <span class="badge bg-secondary">@item.Category?.Name</span>
+                        </div>
+
+                        <div class="mb-2">
+                            @foreach (var it in item.ItemTags.Take(3))
+                            {
+                                <span class="badge bg-light text-dark border" style="font-size: 0.75rem;">
+                                    @it.Tag.Name
+                                </span>
+                            }
+                        </div>
+
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            @item.Price.ToString("C")
+                        </h6>
+                        <p class="card-text text-truncate">
+                            @(item.Description != null && item.Description.Length > 100 ? item.Description.Substring(0, 100) + "..." : item.Description)
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <small class="text-muted">
+                            Posted by @(item.Seller?.FullName ?? "Unknown") <br />
+                            @item.CreatedOn.ToShortDateString()
+                        </small>
+                        <div class="d-grid gap-2 mt-2">
+                            <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

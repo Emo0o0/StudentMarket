@@ -1,0 +1,72 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="px-4 py-5 my-5 text-center">
+    <h1 class="display-5 fw-bold text-primary">Student Marketplace</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">
+            The easiest way for students to buy, sell, and trade textbooks, tech, and dorm essentials.
+            Join your faculty community today!
+        </p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a asp-page="/Items/Index" class="btn btn-primary btn-lg px-4 gap-3">Browse Items</a>
+            <a asp-page="/Items/Create" class="btn btn-outline-secondary btn-lg px-4">Sell an Item</a>
+        </div>
+    </div>
+</div>
+
+<div class="container px-4 py-5" id="icon-grid">
+    <h2 class="pb-2 border-bottom">Why use our platform?</h2>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 py-5">
+        <div class="col d-flex align-items-start">
+            <div>
+                <h4 class="fw-bold mb-0">Faculty Search</h4>
+                <p>Find textbooks specific to your faculty (FMI, Law, Economics) instantly.</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <div>
+                <h4 class="fw-bold mb-0">Direct Messaging</h4>
+                <p>Chat directly with sellers to negotiate prices or arrange meetups.</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <div>
+                <h4 class="fw-bold mb-0">No Fees</h4>
+                <p>100% free for students. Keep all the profit from your sales.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Fresh Arrivals</h3>
+        <a asp-page="/Items/Index" class="text-decoration-none">View All &rarr;</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card bg-light border-0 h-100 text-center p-4">
+                <h5>📚 Textbooks</h5>
+                <p class="small text-muted">Save up to 50%</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-light border-0 h-100 text-center p-4">
+                <h5>💻 Electronics</h5>
+                <p class="small text-muted">Laptops, Calculators & More</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-light border-0 h-100 text-center p-4">
+                <h5>🏠 Dorm Life</h5>
+                <p class="small text-muted">Essentials for your room</p>
+            </div>
+        </div>
+    </div>
+</div>
