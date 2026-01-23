@@ -21,8 +21,7 @@ namespace StudentMarket.Models
         [Column(TypeName = "decimal(18,2)")]
         public decimal Amount { get; set; }
 
-        // Fake Payment Info (Don't store real CC info in production!)
-        public string PaymentMethod { get; set; } // "Card", "Cash"
+        public string PaymentMethod { get; set; } 
         public string ShippingAddress { get; set; }
     }
 }

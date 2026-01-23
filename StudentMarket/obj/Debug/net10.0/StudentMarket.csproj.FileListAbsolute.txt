@@ -864,3 +864,5 @@ C:\Users\ADMIN\Desktop\Project\StudentMarket\obj\Debug\net10.0\refint\StudentMar
 C:\Users\ADMIN\Desktop\Project\StudentMarket\obj\Debug\net10.0\StudentMarket.pdb
 C:\Users\ADMIN\Desktop\Project\StudentMarket\obj\Debug\net10.0\StudentMarket.genruntimeconfig.cache
 C:\Users\ADMIN\Desktop\Project\StudentMarket\obj\Debug\net10.0\ref\StudentMarket.dll
+C:\Users\ADMIN\Desktop\Project\StudentMarket\obj\Debug\net10.0\StudentMarket.sourcelink.json
+C:\Users\ADMIN\Desktop\Project\StudentMarket\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

@@ -61,8 +61,8 @@ namespace StudentMarket.Data
             builder.Entity<ApplicationUser>()
                 .Property(e => e.FullName)
                 .HasConversion(
-                    v => StudentMarket.Services.EncryptionProvider.Encrypt(v), // On Save
-                    v => StudentMarket.Services.EncryptionProvider.Decrypt(v)  // On Read
+                    v => StudentMarket.Services.EncryptionProvider.Encrypt(v),
+                    v => StudentMarket.Services.EncryptionProvider.Decrypt(v) 
                 );
 
             builder.Entity<Transaction>()
